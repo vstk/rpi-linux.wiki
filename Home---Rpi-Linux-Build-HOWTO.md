@@ -1,4 +1,4 @@
-Howto get kernel git commit from running Raspbian:
+## Howto get kernel git commit from running Raspbian:
 
 https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=57401
 
@@ -13,7 +13,7 @@ FIRMWARE_HASH: 6cc27e02dde4f1e02cfddb3d0f23d54be87680cb
 KERNEL_HASH: bb6b4b6b331680bed807605685572d727638bb51
 ```
 
-Get sources a build:
+## Howto get sources and build it:
 
 ```
 git remote add origin git@github.com:vstk/rpi-linux.git
@@ -41,7 +41,8 @@ cp arch/arm/boot/zImage ../$VER
 make ARCH=arm INSTALL_MOD_PATH="../$VER/modules/" modules_install
 ```
 
-Serial odd parity test:
+## Serial odd parity test:
+
 ```
 stty -F /dev/ttyUSB0 9600 parenb parodd
 printf 7 > /dev/ttyUSB0
