@@ -1,6 +1,19 @@
-6cc27e02dde4f1e02cfddb3d0f23d54be87680cb
+Howto get kernel git commit from running Raspbian:
 
-bb6b4b6b331680bed807605685572d727638bb51
+https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=57401
+
+```
+FIRMWARE_HASH=$(zgrep "* firmware as of" /usr/share/doc/raspberrypi-bootloader/changelog.Debian.gz | head -1 | awk '{ print $5 }')
+
+KERNEL_HASH=$(wget https://raw.github.com/raspberrypi/firmware/$FIRMWARE_HASH/extra/git_hash -O -)
+```
+```
+3.18.11-v7+
+FIRMWARE_HASH: 6cc27e02dde4f1e02cfddb3d0f23d54be87680cb
+KERNEL_HASH: bb6b4b6b331680bed807605685572d727638bb51
+```
+
+Get sources a build:
 
 ```
 git remote add origin git@github.com:vstk/rpi-linux.git
